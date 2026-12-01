@@ -165,6 +165,14 @@
     width: 100%;
     margin: 0;
     padding: 0;
+    overflow-x: clip;
+    box-sizing: border-box;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
   }
 
   body {
@@ -186,6 +194,31 @@
 
   main > :last-child {
     margin-bottom: 0 !important;
+  }
+
+  /* Page sections should fill the viewport; their responsive padding keeps
+     content comfortably inset without creating wide-screen side gutters. */
+  main > div > section {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+
+  /* Let the home hero image use the width of its expanded section. */
+  main > div > section:first-child > .max-w-4xl {
+    max-width: none !important;
+  }
+
+  footer > div {
+    width: 100%;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+
+  header > div {
+    width: 100%;
+    max-width: none !important;
+    margin-inline: 0 !important;
   }
 }
 
