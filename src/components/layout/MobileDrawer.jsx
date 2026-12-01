@@ -2,7 +2,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { PRIMARY_NAV_ITEMS, SERVICE_NAV_ITEMS, SANCTUARY_INFO } from '../../data/navigation';
 
-export function MobileDrawer({ isOpen, onClose }) {
+export function MobileDrawer({ isOpen, onClose, onBookClick }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -32,7 +32,7 @@ export function MobileDrawer({ isOpen, onClose }) {
           </div>
 
           <div className="px-margin py-space-sm">
-            <button className="w-full flex items-center justify-center py-space-md px-space-lg rounded-lg bg-gradient-to-br from-[#F3DC96] via-[#E5C062] to-[#B8963E] text-on-secondary-fixed font-label-lg text-label-lg uppercase tracking-wider shadow-[0_8px_24px_rgba(184,150,62,0.28)] hover:brightness-105 transition-all cursor-pointer" onClick={() => handleNavigate('/contact')} type="button"><span className="material-symbols-outlined text-[18px] mr-2">calendar_month</span>Book Consultation</button>
+            <button className="w-full flex items-center justify-center py-space-md px-space-lg rounded-lg bg-gradient-to-br from-[#F3DC96] via-[#E5C062] to-[#B8963E] text-on-secondary-fixed font-label-lg text-label-lg uppercase tracking-wider shadow-[0_8px_24px_rgba(184,150,62,0.28)] hover:brightness-105 transition-all cursor-pointer" onClick={() => { onClose(); onBookClick?.(); }} type="button"><span className="material-symbols-outlined text-[18px] mr-2">calendar_month</span>Book Consultation</button>
           </div>
 
           <nav aria-label="Main navigation" className="px-margin py-space-md flex flex-col gap-space-xs">

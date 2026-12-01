@@ -77,11 +77,11 @@ export function Header({ variant, title, logoSrc, onOpenDrawer, onBookClick }) {
 
         <div className="flex items-center gap-space-sm">
           {variant === 'home' ? (
-            <button className="hidden md:inline-flex items-center justify-center gap-1.5 py-2 px-3.5 rounded-lg bg-gradient-to-r from-[#F3DC96] via-[#E5C062] to-[#B8963E] text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider shadow-sm hover:brightness-105 active:scale-95 transition-all cursor-pointer" onClick={() => handleNavClick('/contact')} type="button">
+            <button className="hidden md:inline-flex items-center justify-center gap-1.5 py-2 px-3.5 rounded-lg bg-gradient-to-r from-[#F3DC96] via-[#E5C062] to-[#B8963E] text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider shadow-sm hover:brightness-105 active:scale-95 transition-all cursor-pointer" onClick={onBookClick} type="button">
               <span className="material-symbols-outlined text-[16px]">calendar_month</span>Book Consultation
             </button>
           ) : (
-            onBookClick && <button className="hidden md:inline-flex items-center justify-center gap-1.5 py-2 px-3.5 rounded-lg bg-gradient-to-r from-[#F3DC96] via-[#E5C062] to-[#B8963E] text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider shadow-sm hover:brightness-105 active:scale-95 transition-all cursor-pointer" onClick={onBookClick} type="button"><span className="material-symbols-outlined text-[16px]">calendar_month</span>Book Consultation</button>
+            onBookClick && <button aria-label="Book consultation" className="inline-flex items-center justify-center gap-1 py-2 px-2 md:gap-1.5 md:px-3.5 rounded-lg bg-gradient-to-r from-[#F3DC96] via-[#E5C062] to-[#B8963E] text-on-secondary-fixed text-[10px] md:font-label-sm md:text-label-sm uppercase tracking-wider shadow-sm hover:brightness-105 active:scale-95 transition-all cursor-pointer" onClick={onBookClick} type="button"><span aria-hidden="true" className="material-symbols-outlined text-[16px]">calendar_month</span><span className="md:hidden">Book</span><span className="hidden md:inline">Book Consultation</span></button>
           )}
         </div>
       </div>

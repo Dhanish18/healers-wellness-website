@@ -198,14 +198,14 @@
 
   /* Page sections should fill the viewport; their responsive padding keeps
      content comfortably inset without creating wide-screen side gutters. */
-  main > div > section {
+  main section {
     width: 100% !important;
     max-width: none !important;
     margin-inline: 0 !important;
   }
 
   /* Let the home hero image use the width of its expanded section. */
-  main > div > section:first-child > .max-w-4xl {
+  main section:first-child > .max-w-4xl {
     max-width: none !important;
   }
 
